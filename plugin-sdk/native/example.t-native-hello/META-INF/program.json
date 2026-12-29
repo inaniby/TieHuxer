@@ -1,0 +1,108 @@
+{
+  "description": ".t 原生档示例（原版形态）：菜单问候/host 回调/补全/构建任务/崩溃隔离",
+  "engine": "native",
+  "execution_modes": [
+    "worker_process"
+  ],
+  "extension": [
+    {
+      "class": "我的菜单动作",
+      "point": "domain.menu",
+      "ui": {
+        "group": "plugin",
+        "id": "hello",
+        "order": 920,
+        "title": "你好 .t 原生…"
+      }
+    },
+    {
+      "class": "我的菜单动作",
+      "point": "domain.menu",
+      "ui": {
+        "group": "plugin",
+        "id": "host",
+        "order": 921,
+        "title": ".t 原生 host 服务演示"
+      }
+    },
+    {
+      "class": "我的菜单动作",
+      "point": "domain.menu",
+      "ui": {
+        "group": "plugin",
+        "id": "crash",
+        "order": 922,
+        "title": ".t 原生崩溃隔离测试"
+      }
+    },
+    {
+      "class": "我的补全",
+      "language": {
+        "capabilities": [
+          "completion"
+        ],
+        "dynamic": true,
+        "file_extensions": [
+          ".t"
+        ],
+        "id": "tiecode",
+        "symbols": []
+      },
+      "point": "project.language.engine"
+    },
+    {
+      "build_task": {
+        "anchor": "before_compile",
+        "id": "gen-build-info",
+        "inputs": [
+          "源代码/初始代码.t"
+        ],
+        "on_failure": "fail_build",
+        "outputs": [
+          "build/plugin-gen.txt"
+        ],
+        "title": "生成构建信息"
+      },
+      "class": "生成构建信息",
+      "point": "project.buildTask"
+    },
+    {
+      "build_task": {
+        "anchor": "after_package",
+        "id": "check-package",
+        "inputs": [
+          "build/plugin-gen.txt"
+        ],
+        "on_failure": "fail_build",
+        "outputs": [
+          "build/plugin-after.txt"
+        ],
+        "title": "打包后检查"
+      },
+      "class": "生成构建信息",
+      "point": "project.buildTask"
+    }
+  ],
+  "id": "example.t-native-hello",
+  "main": "plugin.so",
+  "minSupport": 3,
+  "name": "你好 .t 原生（示例插件）",
+  "page_size": "any",
+  "sdkVersion": 8,
+  "services": [
+    "tiehuxer.host.project",
+    "tiehuxer.host.progress",
+    "tiehuxer.host.workspace",
+    "tiehuxer.host.diagnostics",
+    "tiehuxer.host.complete"
+  ],
+  "settings": [],
+  "target": "android-arm64-v8a",
+  "vendor": {
+    "email": "",
+    "name": "TieHuxer 示例",
+    "url": ""
+  },
+  "versionCode": 1,
+  "versionName": "0.1"
+}

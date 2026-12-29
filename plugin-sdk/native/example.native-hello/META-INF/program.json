@@ -1,0 +1,161 @@
+{
+  "description": "原生档示例：菜单/host/effects/补全源/工具链/设计器快照演示",
+  "engine": "native",
+  "execution_modes": [
+    "worker_process"
+  ],
+  "extension": [
+    {
+      "class": "NativeHello",
+      "point": "domain.menu",
+      "ui": {
+        "group": "plugin",
+        "id": "hello",
+        "order": 910,
+        "title": "你好原生…"
+      }
+    },
+    {
+      "class": "NativeHelloCrash",
+      "point": "domain.menu",
+      "ui": {
+        "group": "plugin",
+        "id": "crash",
+        "order": 911,
+        "title": "原生崩溃隔离测试"
+      }
+    },
+    {
+      "class": "NativeHelloHost",
+      "point": "domain.menu",
+      "ui": {
+        "group": "plugin",
+        "id": "host",
+        "order": 912,
+        "title": "原生 host 服务演示"
+      }
+    },
+    {
+      "class": "NativeHelloReplace",
+      "point": "domain.menu",
+      "ui": {
+        "group": "plugin",
+        "id": "replace",
+        "order": 913,
+        "title": "原生替换选中文本"
+      }
+    },
+    {
+      "class": "NativeHelloDelete",
+      "point": "domain.menu",
+      "ui": {
+        "group": "plugin",
+        "id": "delete",
+        "order": 914,
+        "title": "原生请求删除演示文件"
+      }
+    },
+    {
+      "class": "NativeHelloDesigner",
+      "point": "domain.menu",
+      "ui": {
+        "group": "plugin",
+        "id": "designer",
+        "order": 915,
+        "title": "原生设计器快照"
+      }
+    },
+    {
+      "class": "NativeHelloLanguage",
+      "language": {
+        "capabilities": [
+          "completion"
+        ],
+        "dynamic": true,
+        "file_extensions": [
+          ".t"
+        ],
+        "id": "native-hello",
+        "symbols": [
+          {
+            "detail": "原生示例静态符号",
+            "insert_text": "原生静态符号",
+            "kind": "function",
+            "label": "原生静态符号"
+          }
+        ]
+      },
+      "point": "project.language.engine"
+    },
+    {
+      "class": "NativeHelloToolchain",
+      "point": "project.toolchain",
+      "tool": "native-hello"
+    },
+    {
+      "class": "NativeHelloManager",
+      "point": "project.manager",
+      "project_type": {
+        "build_target": "linux_elf",
+        "category": "application",
+        "create_fields": [
+          {
+            "key": "project_name",
+            "label": "工程名称"
+          }
+        ],
+        "identifier": "example.native-hello.type",
+        "name": "原生工具链示例工程",
+        "templates": [
+          {
+            "id": "native-hello-template",
+            "name": "原生工具链模板"
+          }
+        ],
+        "toolchain": "native-hello"
+      },
+      "run_configs": [
+        {
+          "action": "build_only",
+          "build_target": "linux_elf",
+          "id": "native-hello-build",
+          "kind": "debug",
+          "order": 0,
+          "title": "原生工具链构建",
+          "toolchain": "native-hello"
+        }
+      ]
+    }
+  ],
+  "id": "example.native-hello",
+  "main": "plugin.so",
+  "minSupport": 3,
+  "name": "你好原生（示例插件）",
+  "page_size": "any",
+  "sdkVersion": 6,
+  "services": [
+    "tiehuxer.host.diagnostics",
+    "tiehuxer.host.progress",
+    "tiehuxer.host.workspace",
+    "tiehuxer.host.complete",
+    "tiehuxer.host.editor",
+    "tiehuxer.host.designer",
+    "tiehuxer.host.project"
+  ],
+  "settings": [
+    {
+      "default": "你好，原生插件！",
+      "key": "greeting",
+      "title_zh": "问候语",
+      "type": "string"
+    }
+  ],
+  "target": "android-arm64-v8a",
+  "vendor": {
+    "email": "",
+    "name": "TieHuxer 示例",
+    "url": ""
+  },
+  "versionCode": 1,
+  "versionName": "0.1"
+}

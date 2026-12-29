@@ -1,0 +1,48 @@
+{
+  "id": "example.hello-menu",
+  "name": "你好菜单（示例插件）",
+  "engine": "script",
+  "description": "脚本档菜单动作示例：读设置并经诊断服务上报问候语",
+  "versionCode": 1,
+  "versionName": "0.1",
+  "minSupport": 3,
+  "vendor": {
+    "name": "TieHuxer 示例",
+    "email": "",
+    "url": ""
+  },
+  "main": "main.t",
+  "extension": [
+    {
+      "point": "domain.menu",
+      "class": "你好菜单插件",
+      "ui": {"id": "hello", "title": "你好菜单…", "order": 900, "group": "plugin"}
+    }
+  ],
+  "services": [
+    "tiehuxer.host.diagnostics",
+    "tiehuxer.host.project"
+  ],
+  "settings": [
+    {
+      "key": "greeting",
+      "type": "string",
+      "title_zh": "问候语",
+      "default": "你好，插件！"
+    },
+    {
+      "key": "repeat",
+      "type": "integer",
+      "title_zh": "重复次数",
+      "default": 1,
+      "min": 1,
+      "max": 10
+    },
+    {
+      "key": "verbose",
+      "type": "boolean",
+      "title_zh": "详细诊断",
+      "default": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "example.my-plugin",
+  "name": "我的插件",
+  "engine": "script",
+  "description": "脚本插件模板：编辑器菜单动作",
+  "versionCode": 1,
+  "versionName": "0.1",
+  "minSupport": 3,
+  "sdkVersion": 1,
+  "vendor": {"name": "作者", "email": "", "url": ""},
+  "main": "源代码/初始代码.t",
+  "extension": [
+    {
+      "point": "domain.menu",
+      "class": "我的插件",
+      "ui": {"id": "my-action", "title": "我的动作…", "order": 1000, "group": "plugin"}
+    }
+  ],
+  "services": ["tiehuxer.host.diagnostics"],
+  "settings": []
+}

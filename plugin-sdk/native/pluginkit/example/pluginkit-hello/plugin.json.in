@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "example.pluginkit-hello",
+  "version": "0.1.0",
+  "target": "@package_target@",
+  "execution_modes": ["worker_process"],
+  "cpp_abi": "@cpp_abi@",
+  "extensions": [
+    {"point": "tiehuxer.menu-action.typed", "metadata": {"business_point": "domain.menu", "op": "ping"}}
+  ],
+  "settings": []
+}

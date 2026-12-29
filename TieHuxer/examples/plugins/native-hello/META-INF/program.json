@@ -1,0 +1,52 @@
+{
+  "description": "原生档菜单动作示例：worker 进程执行，读设置并返回问候语",
+  "engine": "native",
+  "execution_modes": [
+    "worker_process"
+  ],
+  "extension": [
+    {
+      "class": "NativeHello",
+      "point": "domain.menu",
+      "ui": {
+        "group": "plugin",
+        "id": "hello",
+        "order": 910,
+        "title": "你好原生…"
+      }
+    },
+    {
+      "class": "NativeHelloCrash",
+      "point": "domain.menu",
+      "ui": {
+        "group": "plugin",
+        "id": "crash",
+        "order": 911,
+        "title": "原生崩溃隔离测试"
+      }
+    }
+  ],
+  "id": "example.native-hello",
+  "main": "plugin.so",
+  "minSupport": 3,
+  "name": "你好原生（示例插件）",
+  "page_size": "any",
+  "sdkVersion": 4,
+  "services": [],
+  "settings": [
+    {
+      "default": "你好，原生插件！",
+      "key": "greeting",
+      "title_zh": "问候语",
+      "type": "string"
+    }
+  ],
+  "target": "android-arm64-v8a",
+  "vendor": {
+    "email": "",
+    "name": "TieHuxer 示例",
+    "url": ""
+  },
+  "versionCode": 1,
+  "versionName": "0.1"
+}

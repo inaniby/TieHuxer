@@ -1,0 +1,122 @@
+{
+  "description": "SDK v3 示例：编辑器长按菜单、文件树菜单、工程模板随包拷贝、动态补全",
+  "engine": "script",
+  "extension": [
+    {
+      "class": "示例插件",
+      "point": "domain.menu.editor.code",
+      "ui": {
+        "group": "plugin",
+        "id": "quote-selection",
+        "order": 900,
+        "title": "选中加引号（插件）",
+        "when": {
+          "file_extensions": [
+            ".t"
+          ],
+          "requires_selection": true
+        }
+      }
+    },
+    {
+      "class": "示例插件",
+      "point": "project.event.fileUi",
+      "ui": {
+        "group": "plugin",
+        "id": "delete-target",
+        "order": 900,
+        "title": "删除此文件（插件）",
+        "when": {
+          "target": "file"
+        }
+      }
+    },
+    {
+      "class": "示例工程管理器",
+      "point": "project.manager",
+      "project_type": {
+        "category": "application",
+        "create_fields": [
+          {
+            "key": "template",
+            "kind": "template",
+            "label": "工程模板"
+          },
+          {
+            "default": "我的示例工程",
+            "key": "project_name",
+            "kind": "text",
+            "label": "工程名称"
+          },
+          {
+            "default": "我的应用",
+            "key": "app_name",
+            "kind": "text",
+            "label": "软件名称"
+          }
+        ],
+        "identifier": "example.demo-project",
+        "name": "示例工程",
+        "templates": [
+          {
+            "description": "模板文件随包拷贝，{{app_name}} 占位替换",
+            "files": [
+              {
+                "source": "resources/templates/empty/源代码/初始代码.t",
+                "target": "源代码/初始代码.t"
+              },
+              {
+                "source": "resources/templates/empty/README.md",
+                "target": "README.md"
+              }
+            ],
+            "id": "empty",
+            "name": "示例空工程"
+          }
+        ]
+      }
+    },
+    {
+      "class": "示例插件",
+      "language": {
+        "capabilities": [
+          "completion"
+        ],
+        "dynamic": true,
+        "file_extensions": [
+          ".t"
+        ],
+        "id": "tiecode",
+        "symbols": [
+          {
+            "detail": "插件静态补全（离线兜底）",
+            "insert_text": "示例静态符号",
+            "kind": "snippet",
+            "label": "示例静态符号"
+          }
+        ]
+      },
+      "point": "project.language.engine"
+    }
+  ],
+  "id": "example.my-plugin",
+  "main": "main.t",
+  "minSupport": 3,
+  "name": "我的插件（执行闭环示例）",
+  "sdkVersion": 3,
+  "services": [
+    "tiehuxer.host.diagnostics",
+    "tiehuxer.host.editor",
+    "tiehuxer.host.workspace",
+    "tiehuxer.host.complete",
+    "tiehuxer.host.project"
+  ],
+  "settings": [],
+  "vendor": {
+    "email": "",
+    "name": "TieHuxer 示例",
+    "url": ""
+  },
+  "versionCode": 1,
+  "versionName": "0.1"
+}

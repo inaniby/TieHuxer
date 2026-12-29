@@ -1,0 +1,20 @@
+{
+  "id": "example.todo-lint",
+  "name": "TODO 检查（示例插件）",
+  "engine": "script",
+  "description": "脚本档 lint 示例：检查当前文档的 TODO 与类定义",
+  "versionCode": 1,
+  "versionName": "0.1",
+  "minSupport": 3,
+  "vendor": {"name": "TieHuxer 示例", "email": "", "url": ""},
+  "main": "main.t",
+  "extension": [
+    {
+      "point": "domain.menu",
+      "class": "待办检查插件",
+      "ui": {"id": "todo-lint", "title": "TODO 检查…", "order": 910, "group": "plugin"}
+    }
+  ],
+  "services": ["tiehuxer.host.diagnostics", "tiehuxer.host.editor"],
+  "settings": []
+}
