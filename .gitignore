@@ -1,0 +1,29 @@
+# Build trees and packages (regenerable; hashes recorded in research reports)
+TieHuxer/build-*/
+TieHuxer/.tmp-build/
+TieHuxer/dist/
+**/build-android/
+**/build-host*/
+*.apk
+*.idsig
+*.tgz
+*.so
+*.a
+*.o
+__pycache__/
+*.pyc
+
+# Staged payload (aster compiler + libs; provenance in TieHuxer/payload/PROVENANCE.md)
+TieHuxer/payload/*
+!TieHuxer/payload/PROVENANCE.md
+
+# Judge bundles / evidence binaries (reports in research/*.md)
+TieHuxer/tools/notitle1223/
+research/*/
+!research/*.md
+terminal-harness/
+verify-20261217-sdk080/
+reference/
+*.class
+*.jar
+TieHuxer/tools/b1220-sheets/
