@@ -1,0 +1,35 @@
+/* Host export surface for libtiehuxer.so (Android).
+   Mirrors the HuxerUI SDK's HuxerUIAndroid.exports, which the SDK
+   static target used to impose on this target through
+   INTERFACE_LINK_OPTIONS. PluginKit's hpk_use_worker rebinds every
+   HuxerUI::huxerui link to hpk_runtime, so those interface options
+   no longer reach the host and it exported every symbol (~11k in
+   noribbon). Nothing links the host library -- plugins and the
+   legacy bridge link libhpk_runtime + libc++_shared only, and the
+   framework Java_* natives live in libhpk_runtime/libhpk_android.
+   The host's only dynamic entry points are JNI_OnLoad/JNI_OnUnload
+   and its own Java_* natives; keep everything else local EXCEPT
+   RTTI/vtables: root services (Resources/FilePicker/SecureStorage)
+   are registered by libhpk_runtime under its typeid and looked up
+   from host code via UseService<T> type_index; with typeinfo kept
+   local the lookup misses and initial composition fails with
+   "HuxerUI requested root service is not installed" (phase-4
+   device judgement 2026-12-25, debug-889822e7; phase-3 package
+   with full exports launches). Exporting _ZT* restores type
+   identity interposition while keeping code symbols local.
+   Applied from CMakeLists.txt (Android only); guarded in
+   tools/build-apk.sh. See
+   research/PLUGIN-KIT-PHASE4-METRICS-20261225.md section 3. */
+{
+  global:
+    Java_*;
+    JNI_On*;
+    _ZTI*;
+    _ZTS*;
+    _ZTV*;
+    _ZTT*;
+    _ZThn*;
+    _ZTC*;
+  local:
+    *;
+};
