@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.inanib.aster">
+    <!-- D-5: projects live in shared storage (/sdcard/AsterIDE) like the
+         original host; without the grant the app falls back to its
+         private directory. -->
+    <!-- Embedded browser （文档/官方网站 WebView, UI-022). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Debug-app log channel: producer must hold this permission to
+         reach DebugLogReceiver; the session token is the real gate
+         (research/DEBUG-LOG-CHANNEL.md). -->
+    <permission
+        android:name="com.inanib.aster.permission.DEBUG_LOG"
+        android:protectionLevel="normal" />
+    <uses-permission android:name="com.inanib.aster.permission.DEBUG_LOG" />
+    <!-- Debug-log session keep-alive foreground service. Type
+         specialUse (not dataSync): no 6h/24h cap on Android 15+,
+         subtype property below; see DebugLogKeepAliveService. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Package visibility for launching user-built apps after install. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+    <application
+        android:name=".MainApplication"
+        android:allowBackup="true"
+        android:extractNativeLibs="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="结绳"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:requestLegacyExternalStorage="true"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- File association (2026-12-20, original form):
+                 .rmx opens plugin install approval, .tlb opens
+                 rope-package install; .tsp/.rsz are registered
+                 and named as not-yet-importable in the host
+                 (inner format unverified, audit B10). -->
+            <intent-filter android:label="结绳插件/绳包">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.rmx" />
+                <data android:pathPattern=".*\\..*\\.rmx" />
+                <data android:pathPattern=".*\\..*\\..*\\.rmx" />
+                <data android:pathPattern=".*\\.tlb" />
+                <data android:pathPattern=".*\\..*\\.tlb" />
+                <data android:pathPattern=".*\\..*\\..*\\.tlb" />
+                <data android:pathPattern=".*\\.tsp" />
+                <data android:pathPattern=".*\\..*\\.tsp" />
+                <data android:pathPattern=".*\\..*\\..*\\.tsp" />
+                <data android:pathPattern=".*\\.rsz" />
+                <data android:pathPattern=".*\\..*\\.rsz" />
+                <data android:pathPattern=".*\\..*\\..*\\.rsz" />
+                <data android:pathPattern=".*\\.RMX" />
+                <data android:pathPattern=".*\\..*\\.RMX" />
+                <data android:pathPattern=".*\\..*\\..*\\.RMX" />
+                <data android:pathPattern=".*\\.TLB" />
+                <data android:pathPattern=".*\\..*\\.TLB" />
+                <data android:pathPattern=".*\\..*\\..*\\.TLB" />
+                <data android:pathPattern=".*\\.TSP" />
+                <data android:pathPattern=".*\\..*\\.TSP" />
+                <data android:pathPattern=".*\\..*\\..*\\.TSP" />
+                <data android:pathPattern=".*\\.RSZ" />
+                <data android:pathPattern=".*\\..*\\.RSZ" />
+                <data android:pathPattern=".*\\..*\\..*\\.RSZ" />
+            </intent-filter>
+        </activity>
+        <!-- PackageInstaller result receiver (P2 compiler install flow).
+             A receiver, not a trampoline activity: the translucent
+             result activity stayed unresumed for minutes on a
+             virtual display (NX789J, 2026-12-17). -->
+        <receiver
+            android:name=".InstallResultReceiver"
+            android:exported="false" />
+        <!-- Debug-app runtime log receiver: explicit broadcasts from
+             the debug-packaged app, persisted to AsterIDE/logs for
+             日志页 backfill. Manifest-declared so crash stacks wake
+             a killed host process. -->
+        <receiver
+            android:name=".DebugLogReceiver"
+            android:exported="true"
+            android:permission="com.inanib.aster.permission.DEBUG_LOG">
+            <intent-filter>
+                <action android:name="com.inanib.aster.debug.SEND_LOG_LINE" />
+                <action android:name="com.inanib.aster.debug.SEND_STACKTRACE" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name=".DebugLogKeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the IDE host process alive during a debug session so it can receive runtime log broadcasts from the debug app being developed." />
+        </service>
+        <!-- Lib-PluginKit worker pool (phase 1): one bound Service per
+             worker process, private; several packages may share a slot. -->
+        <service android:name="org.huxerui.lib.pluginkit.WorkerService$Slot0" android:process=":hpk_worker_0" android:exported="false" />
+        <service android:name="org.huxerui.lib.pluginkit.WorkerService$Slot1" android:process=":hpk_worker_1" android:exported="false" />
+        <service android:name="org.huxerui.lib.pluginkit.WorkerService$Slot2" android:process=":hpk_worker_2" android:exported="false" />
+        <service android:name="org.huxerui.lib.pluginkit.WorkerService$Slot3" android:process=":hpk_worker_3" android:exported="false" />
+        <!-- Merged manually from HuxerUI.aar manifest (manual APK pipeline, no Gradle). -->
+        <provider
+            android:name="org.huxerui.HuxerUIApplication$ClipboardProvider"
+            android:authorities="com.inanib.aster.huxerui.clipboard"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <!-- SDK 0.8.0 aar manifest adds ExternalFileProvider. -->
+        <provider
+            android:name="org.huxerui.HuxerUIApplication$ExternalFileProvider"
+            android:authorities="com.inanib.aster.huxerui.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
